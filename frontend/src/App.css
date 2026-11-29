@@ -1,9 +1,9 @@
-﻿.case-intro, .comparison { display: grid; align-items: center; gap: clamp(1.8rem, 5vw, 4rem); }
+.case-intro, .comparison { display: grid; align-items: center; gap: clamp(1.8rem, 5vw, 4rem); }
 .case-intro { padding-bottom: clamp(2rem, 4vw, 3.6rem); }
 .plot { border-block: 1px solid var(--ink); padding: 1rem 0; }
 .plot figcaption { font: 1.35rem var(--serif); }
-.plot figcaption span { float: right; font: italic .9rem/1.8 var(--serif); color: var(--muted); }
-.plot svg { width: 100%; margin-top: .7rem; font-family: monospace; color: var(--muted); }
+.plot figcaption span { float: right; font: italic .9rem/1.8 var(--serif); color: var(--muted-foreground); }
+.plot svg { width: 100%; margin-top: .7rem; font-family: monospace; color: var(--muted-foreground); }
 .gridlines { fill: none; stroke: var(--rule); stroke-dasharray: 2 4; }
 .limit-line, .borrower-line { fill: none; stroke-width: 2.5; }
 .limit-line { stroke: var(--rust); }
@@ -24,7 +24,7 @@
 .balance td:last-child { color: var(--rust); }
 .margin-note { border-left: 2px solid var(--rust); padding-left: 1.2rem; }
 .margin-note h2 { font-style: italic; font-size: 1.45rem; }
-.margin-note p, .citation { margin-top: .8rem; line-height: 1.6; color: var(--muted); }
+.margin-note p, .citation { margin-top: .8rem; line-height: 1.6; color: var(--muted-foreground); }
 .margin-note .equation { font: 1.15rem var(--serif); color: var(--ink); margin-block: 1rem; }
 .margin-note a, .citation { font-size: .86rem; }
 .citation { margin-top: 1.65rem; max-width: 82ch; }
