@@ -16,6 +16,6 @@ class ChatRequest(BaseModel):
 
 
 @app.post("/api/chat")
-def chat(request: ChatRequest):
+async def chat(request: ChatRequest):
     latest_message = request.messages[-1]
     return {"reply": f"Python received: {latest_message.content}"}

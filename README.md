@@ -4,7 +4,7 @@ Alder Ridge Components reports the same leverage ratio in two consecutive quarte
 
 Loan Covenant Monitor is a fintech portfolio project built around that case. The goal is to let a credit analyst select a fiscal quarter, see how much headroom the borrower has, and trace the assessment to the financial inputs and the clause that sets the limit.
 
-**Available today.** The home route shows the starter screen. Open **AI chat** at `/chat` to send a message from React through Vite to FastAPI. The endpoint echoes the latest message. AI-generated answers and the quarterly analyst view are future work.
+**Available today.** The home route compares the January and April 2025 covenant outcomes for Alder Ridge. Open **AI chat** at `/chat` to send a message from React through Vite to FastAPI. The endpoint echoes the latest message. AI-generated answers and the quarterly analyst view are future work.
 
 ## The two-quarter example
 

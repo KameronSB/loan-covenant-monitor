@@ -1,6 +1,6 @@
 # Loan Covenant Monitor frontend
 
-The React and TypeScript frontend has two routes. Home (`/`) shows the starter screen. AI chat (`/chat`) lets you send a message to the FastAPI echo endpoint and displays the conversation.
+Home (`/`) shows the Alder Ridge two-quarter covenant case study. AI chat (`/chat`) lets you send a message to the FastAPI echo endpoint and displays the conversation as a transcript. Ask (/ask) contains expandable notes on the calculation and its source.
 
 ## Local development
 
@@ -29,7 +29,7 @@ Conversation history lives in the chat component. Reloading the page or navigati
 | File | What it controls |
 | --- | --- |
 | [src/main.tsx](src/main.tsx) | Shared navigation and React Router routes. Register a new screen here. |
-| [src/ChatPage.tsx](src/ChatPage.tsx) | Chat form, request handling, conversation state, and Tailwind classes for the chat layout. |
+| [src/ChatPage.tsx](src/ChatPage.tsx) | Chat form, request handling, conversation state, and transcript markup. |
 | [src/index.css](src/index.css) | Tailwind import and shared base styles. |
 | [src/App.tsx](src/App.tsx) and [src/App.css](src/App.css) | Home screen and its styles. |
 | [vite.config.ts](vite.config.ts) | React and Tailwind plugins and the development API proxy. |
