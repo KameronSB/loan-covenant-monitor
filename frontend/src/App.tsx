@@ -1,4 +1,5 @@
 ﻿import { Link } from 'react-router'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import './App.css'
 
 export default function App() {
@@ -11,7 +12,7 @@ export default function App() {
           <p className="lede">In January, 4.50× was inside the covenant. By April, the same leverage was above the limit. The change was in the agreement.</p>
         </section>
         <figure className="plot">
-          <figcaption>Net leverage <span>multiple of EBITDA</span></figcaption>
+          <figcaption>Net leverage <span>Multiple of EBITDA</span></figcaption>
           <svg viewBox="0 0 360 168" role="img" aria-label="Agreement maximum falls from 4.75 times in January to 4.25 times in April. Borrower leverage remains at 4.50 times.">
             <path className="gridlines" d="M52 32H344 M52 76H344 M52 120H344 M62 18V131 M333 18V131" />
             <g fill="currentColor" fontSize="13">
@@ -28,17 +29,17 @@ export default function App() {
       <section className="comparison">
         <div>
           <h2>Quarterly comparison</h2>
-          <table>
+          <Table>
             <caption className="sr-only">Covenant assessment at each quarter end</caption>
-            <thead><tr><th scope="col">Quarter end</th><th scope="col">3 Jan 2025</th><th scope="col">4 Apr 2025</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Borrower leverage</th><td>4.50×</td><td>4.50×</td></tr>
-              <tr><th scope="row">Maximum</th><td>4.75×</td><td>4.25×</td></tr>
-              <tr className="balance"><th scope="row">Headroom</th><td>+0.25×</td><td>−0.25×</td></tr>
-              <tr><th scope="row">Assessment</th><td>Within limit</td><td>Above limit</td></tr>
-              <tr><th scope="row">Clause</th><td>§7.01(iii)</td><td>§7.01(iv)</td></tr>
-            </tbody>
-          </table>
+            <TableHeader><TableRow><TableHead scope="col">Quarter end</TableHead><TableHead scope="col">3 Jan 2025</TableHead><TableHead scope="col">4 Apr 2025</TableHead></TableRow></TableHeader>
+            <TableBody>
+              <TableRow><TableHead scope="row">Borrower leverage</TableHead><TableCell>4.50×</TableCell><TableCell>4.50×</TableCell></TableRow>
+              <TableRow><TableHead scope="row">Maximum</TableHead><TableCell>4.75×</TableCell><TableCell>4.25×</TableCell></TableRow>
+              <TableRow className="balance"><TableHead scope="row">Headroom</TableHead><TableCell>+0.25×</TableCell><TableCell>−0.25×</TableCell></TableRow>
+              <TableRow><TableHead scope="row">Assessment</TableHead><TableCell>Within limit</TableCell><TableCell>Above limit</TableCell></TableRow>
+              <TableRow><TableHead scope="row">Clause</TableHead><TableCell>§7.01(iii)</TableCell><TableCell>§7.01(iv)</TableCell></TableRow>
+            </TableBody>
+          </Table>
         </div>
         <aside className="margin-note">
           <h2>Calculation note</h2>

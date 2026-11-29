@@ -1,36 +1,53 @@
-# Loan Covenant Monitor frontend
+﻿# Loan Covenant Monitor frontend
 
-Home (`/`) shows the Alder Ridge two-quarter covenant case study. AI chat (`/chat`) lets you send a message to the FastAPI echo endpoint and displays the conversation as a transcript. Ask (/ask) contains expandable notes on the calculation and its source.
+The frontend follows Alder Ridge Components through two covenant tests. The borrower holds leverage at 4.50× while its agreement steps down from 4.75× to 4.25×.
 
-## Local development
-
-Start FastAPI from the repository root in one terminal and Vite from `frontend/` in another. The [project setup guide](../README.md#run-locally-on-windows) includes installation commands for both.
-
-Run these commands from `frontend/`.
-
-| Command | Purpose |
+| Route | Screen |
 | --- | --- |
-| `npm.cmd ci` | Install the dependencies pinned in the lockfile. |
-| `npm.cmd run dev` | Start the Vite development server with live updates. |
-| `npm.cmd run lint` | Check the frontend source with Oxlint. |
-| `npm.cmd run build` | Type-check the project and build production assets in `dist/`. |
-| `npm.cmd run preview` | Serve the built assets locally after a build. |
+| `/` | **Case study** plots borrower leverage against the agreement maximum. The quarterly table gives signed headroom, assessment, and source clause. |
+| `/ask` | **Ask** contains expandable reading notes on the headroom calculation, the change in limits, and the source agreement. |
+| `/chat` | **AI chat** connects to the Python echo endpoint. Each successful submission adds the message and reply to a session-local transcript. |
 
-## How a chat message travels
+## Run locally
 
-1. The chat form sends the conversation history to `POST /api/chat`. Each message has a `role` (`user` or `assistant`) and a `content` string.
-2. During development, Vite forwards requests under `/api` to FastAPI at `http://127.0.0.1:8000`.
-3. FastAPI returns a JSON reply such as `{"reply":"Python received: hello"}`. React displays both sides of the exchange. On a failed request, the draft stays in the text box for retry.
+From the repository root, start FastAPI for chat in one terminal.
 
-Conversation history lives in the chat component. Reloading the page or navigating to Home clears it.
+```powershell
+uv sync --locked
+uv run --locked fastapi dev backend/main.py
+```
 
-## Where to make changes
+Start Vite in a second terminal and open the local URL it prints.
 
-| File | What it controls |
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+The case study and reading notes work with Vite alone. For chat, Vite proxies `/api` to `http://127.0.0.1:8000`. The form sends the conversation to `POST /api/chat` as `{ "messages": [{ "role": "user", "content": "hello" }] }`. A successful reply appears as a Python message. A failed request leaves the draft available for retry. Leaving the chat route or reloading clears the transcript.
+
+## Components and styling
+
+The frontend uses React, TypeScript, Tailwind CSS v4, and shadcn/ui with the Base Nova preset. The editable [UI components](src/components/ui) supply the comparison table, notes accordion, chat textarea, and send button. Import components through `@/`, which resolves to `src/`.
+
+To add a registry component, run the local shadcn CLI from `frontend/`. For example:
+
+```powershell
+npx.cmd shadcn add dialog
+```
+
+[components.json](components.json) defines the preset, stylesheet, and generated file locations. Review the generated source and dependency changes when adding components.
+
+| File | What to edit |
 | --- | --- |
-| [src/main.tsx](src/main.tsx) | Shared navigation and React Router routes. Register a new screen here. |
-| [src/ChatPage.tsx](src/ChatPage.tsx) | Chat form, request handling, conversation state, and transcript markup. |
-| [src/index.css](src/index.css) | Tailwind import and shared base styles. |
-| [src/App.tsx](src/App.tsx) and [src/App.css](src/App.css) | Home screen and its styles. |
-| [vite.config.ts](vite.config.ts) | React and Tailwind plugins and the development API proxy. |
-| [backend/main.py](../backend/main.py) | FastAPI endpoint, request schema, and echo reply. |
+| [main.tsx](src/main.tsx) | Routes, masthead navigation, and footer links. |
+| [App.tsx](src/App.tsx) and [App.css](src/App.css) | Borrower narrative, leverage chart, quarterly comparison, source citation, and responsive case layout. |
+| [AskPage.tsx](src/AskPage.tsx) | Reading notes and the initially expanded question. |
+| [ChatPage.tsx](src/ChatPage.tsx) | Message submission, pending and error states, and transcript. |
+| [index.css](src/index.css) | Shared typography, paper and ink colors, shadcn theme variables, and styles for notes and chat. |
+| [vite.config.ts](vite.config.ts) | React and Tailwind plugins, import alias, and development API proxy. |
+
+## Check a change
+
+Run `npm.cmd run lint` for Oxlint and `npm.cmd run build` for the TypeScript check and production build. Run `npm.cmd run preview` to inspect the built assets in `dist/`. For a production deployment, configure the host to serve the app entry point for client routes and forward `/api` to FastAPI.

@@ -16,8 +16,6 @@ createRoot(document.getElementById('root')!).render(
             <NavLink to="/" end>Case study</NavLink>
             <NavLink to="/chat">AI chat</NavLink>
             <NavLink to="/ask">Ask</NavLink>
-            <a href="https://www.kameronbains.com" className="external-link">Kameron Bains</a>
-            <a href="https://github.com/KameronSB/loan-covenant-monitor" className="external-link">Github Repo</a>
           </nav>
         </div>
       </header>
@@ -27,7 +25,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/ask" element={<AskPage />} />
       </Routes>
       <footer className="colophon">
-        <span>Loan Covenant Monitor</span>
+        <a href="https://github.com/KameronSB/loan-covenant-monitor">Project repository ↗</a>
         <a href="https://www.kameronbains.com">Kameron Bains ↗</a>
       </footer>
     </BrowserRouter>

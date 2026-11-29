@@ -1,5 +1,8 @@
 ﻿import { useState, type FormEvent } from 'react'
 
+import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
+
 type Message = {
   role: 'user' | 'assistant'
   content: string
@@ -71,9 +74,9 @@ export default function ChatPage() {
         </div>
         <form onSubmit={handleSubmit}>
           <label htmlFor="message">Your message</label>
-          <textarea id="message" rows={3} value={draft} onChange={(event) => setDraft(event.target.value)} readOnly={isSending} />
+          <Textarea id="message" rows={3} value={draft} onChange={(event) => setDraft(event.target.value)} readOnly={isSending} />
           {error && <p role="alert" className="error">{error} Your draft is here to retry.</p>}
-          <button type="submit" disabled={isSending || !draft.trim()}>{isSending ? 'Sending…' : 'Send message →'}</button>
+          <Button size="lg" type="submit" disabled={isSending || !draft.trim()}>{isSending ? 'Sending…' : 'Send message →'}</Button>
         </form>
       </section>
     </main>

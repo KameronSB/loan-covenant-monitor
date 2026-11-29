@@ -1,7 +1,7 @@
 .case-intro, .comparison { display: grid; align-items: center; gap: clamp(1.8rem, 5vw, 4rem); }
 .case-intro { padding-bottom: clamp(2rem, 4vw, 3.6rem); }
-.plot { border-block: 1px solid var(--ink); padding: 1rem 0; }
-.plot figcaption { font: 1.35rem var(--serif); }
+.plot { --ink: #fcf9ed; --rust: #ffbb84; --rule: #758680; --muted-foreground: #d0d9ce; padding: clamp(1rem, 3vw, 2rem); color: var(--ink); background: #203e36; border-radius: .25rem; }
+.plot figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; border-bottom: 1px solid var(--rule); padding-bottom: .8rem; font: 1.55rem var(--serif); }
 .plot figcaption span { float: right; font: italic .9rem/1.8 var(--serif); color: var(--muted-foreground); }
 .plot svg { width: 100%; margin-top: .7rem; font-family: monospace; color: var(--muted-foreground); }
 .gridlines { fill: none; stroke: var(--rule); stroke-dasharray: 2 4; }
@@ -18,11 +18,11 @@
 .comparison th:first-child { text-align: left; padding-left: 0; }
 .comparison tbody th { font-weight: normal; }
 .comparison thead { border-bottom: 1px solid var(--ink); }
-.balance { background: #ebe9dc; }
+.balance, .balance:hover { background: #e8ebdf; }
 .comparison .balance th { padding-left: .4rem; }
 .balance td { font: bold 1.25rem var(--serif); }
 .balance td:last-child { color: var(--rust); }
-.margin-note { border-left: 2px solid var(--rust); padding-left: 1.2rem; }
+.margin-note { background: #f0eee3; padding: clamp(1.2rem, 3vw, 2rem); border-top: 3px solid var(--rust); }
 .margin-note h2 { font-style: italic; font-size: 1.45rem; }
 .margin-note p, .citation { margin-top: .8rem; line-height: 1.6; color: var(--muted-foreground); }
 .margin-note .equation { font: 1.15rem var(--serif); color: var(--ink); margin-block: 1rem; }
