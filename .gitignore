@@ -1,3 +1,4 @@
 # Virtual environments (uv default)
 .venv/
 
+__pycache__/
