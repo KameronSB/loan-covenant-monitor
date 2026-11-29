@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# Loan Covenant Monitor frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The React and TypeScript frontend has two routes. Home (`/`) shows the starter screen. AI chat (`/chat`) lets you send a message to the FastAPI echo endpoint and displays the conversation.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Start FastAPI from the repository root in one terminal and Vite from `frontend/` in another. The [project setup guide](../README.md#run-locally-on-windows) includes installation commands for both.
 
-## React Compiler
+Run these commands from `frontend/`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command | Purpose |
+| --- | --- |
+| `npm.cmd ci` | Install the dependencies pinned in the lockfile. |
+| `npm.cmd run dev` | Start the Vite development server with live updates. |
+| `npm.cmd run lint` | Check the frontend source with Oxlint. |
+| `npm.cmd run build` | Type-check the project and build production assets in `dist/`. |
+| `npm.cmd run preview` | Serve the built assets locally after a build. |
 
-## Expanding the Oxlint configuration
+## How a chat message travels
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+1. The chat form sends the conversation history to `POST /api/chat`. Each message has a `role` (`user` or `assistant`) and a `content` string.
+2. During development, Vite forwards requests under `/api` to FastAPI at `http://127.0.0.1:8000`.
+3. FastAPI returns a JSON reply such as `{"reply":"Python received: hello"}`. React displays both sides of the exchange. On a failed request, the draft stays in the text box for retry.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+Conversation history lives in the chat component. Reloading the page or navigating to Home clears it.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Where to make changes
+
+| File | What it controls |
+| --- | --- |
+| [src/main.tsx](src/main.tsx) | Shared navigation and React Router routes. Register a new screen here. |
+| [src/ChatPage.tsx](src/ChatPage.tsx) | Chat form, request handling, conversation state, and Tailwind classes for the chat layout. |
+| [src/index.css](src/index.css) | Tailwind import and shared base styles. |
+| [src/App.tsx](src/App.tsx) and [src/App.css](src/App.css) | Home screen and its styles. |
+| [vite.config.ts](vite.config.ts) | React and Tailwind plugins and the development API proxy. |
+| [backend/main.py](../backend/main.py) | FastAPI endpoint, request schema, and echo reply. |

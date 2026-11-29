@@ -1,39 +1,59 @@
-Loan Covenant Monitor
+# Loan Covenant Monitor
+
 Alder Ridge Components reports the same leverage ratio in two consecutive quarters. In January it is within its loan covenant. In April it is above the limit. The borrower's finances stayed the same, but the agreement lowered the maximum.
 
 Loan Covenant Monitor is a fintech portfolio project built around that case. The goal is to let a credit analyst select a fiscal quarter, see how much headroom the borrower has, and trace the assessment to the financial inputs and the clause that sets the limit.
 
-Current status. The repository contains the example dataset, a Python 3.12 project managed with uv, and a working React and TypeScript starter built with Vite. Running it today opens the Vite starter screen. The first implementation milestone is the covenant calculation and analyst view.
-The two-quarter example
+**Available today.** The home route shows the starter screen. Open **AI chat** at `/chat` to send a message from React through Vite to FastAPI. The endpoint echoes the latest message. AI-generated answers and the quarterly analyst view are future work.
+
+## The two-quarter example
+
 Alder Ridge is fictional. In both quarters it has $510m of debt, $60m of eligible cash and $100m of trailing twelve-month adjusted EBITDA. Its acquisition election is inactive. The simplified demo ratio is (510 − 60) / 100 = 4.50×. Signed headroom is the applicable maximum minus the borrower ratio.
-Fiscal quarter end	Borrower ratio	Base maximum	Signed headroom	Expected assessment	Source clause
-3 Jan 2025	4.50×	4.75×	+0.25×	Within limit	§7.01(iii)
-4 Apr 2025	4.50×	4.25×	−0.25×	Above limit	§7.01(iv)
 
+| Fiscal quarter end | Borrower ratio | Base maximum | Signed headroom | Expected assessment | Source clause |
+| --- | ---: | ---: | ---: | --- | --- |
+| 3 Jan 2025 | 4.50× | 4.75× | +0.25× | Within limit | §7.01(iii) |
+| 4 Apr 2025 | 4.50× | 4.25× | −0.25× | Above limit | §7.01(iv) |
 
-The limits come from §2 of Fox Factory Holding Corp.’s Third Amendment of 31 July 2024, which replaces §7.01 of the credit agreement. The demo uses this historical version of the clause. All borrower figures and supporting records are synthetic. Read the amendment on SEC EDGAR
-Dataset
-File	Contents
-[terms.json](data/terms.json)	Five hand-reviewed base limits, their fiscal dates or date ranges, and the clause locator for each.
-[snapshots.json](data/snapshots.json)	Eight quarterly submissions for Alder Ridge, including financial inputs in USD millions, acquisition election status and an evidence ID.
-[borrower_pack.csv](data/borrower_pack.csv)	Seven supporting records. The July 2026 submission deliberately references a missing record to exercise the review path.
+The limits come from §2 of Fox Factory Holding Corp.’s Third Amendment of 31 July 2024, which replaces §7.01 of the credit agreement. The demo uses this historical version of the clause. All borrower figures and supporting records are synthetic. [Read the amendment on SEC EDGAR](https://www.sec.gov/Archives/edgar/data/1424929/000142492924000128/foxf2024-09x2710xqex101.htm)
 
+## Dataset
+
+| File | Contents |
+| --- | --- |
+| [terms.json](data/terms.json) | Five hand-reviewed base limits, their fiscal dates or date ranges, and the clause locator for each. |
+| [snapshots.json](data/snapshots.json) | Eight quarterly submissions for Alder Ridge, including financial inputs in USD millions, acquisition election status and an evidence ID. |
+| [borrower_pack.csv](data/borrower_pack.csv) | Seven supporting records. The July 2026 submission deliberately references a missing record to exercise the review path. |
 
 The October 2025 snapshot is a precision check. Its leverage is 4.0001× against a 4.00× maximum. Rounding before comparison would hide the excess.
-Run locally on Windows
-The scaffold has been run with Python 3.12.13, Node.js 24.19 and npm 11. From PowerShell, with Git, uv and Node.js installed:
+
+## Run locally on Windows
+
+Use PowerShell, Git, uv, and Node.js with npm. The project uses Python 3.12 and has been run with Node.js 24.19 and npm 11.
+
+For a first-time setup, clone the repository and start the backend in one terminal.
+
+```powershell
 git clone https://github.com/KameronSB/loan-covenant-monitor.git
 Set-Location .\loan-covenant-monitor
-
 uv sync --locked
-uv run --locked python --version
+uv run --locked fastapi dev backend/main.py
+```
 
+If you already have the repository, start at its root with `uv sync --locked`. FastAPI serves its interactive API docs at [127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
+
+Open a second terminal at the repository root and start the frontend.
+
+```powershell
 Set-Location .\frontend
 npm.cmd ci
-npm.cmd run build
 npm.cmd run dev
-Open the local URL printed by Vite, normally http://localhost:5173.
-Planned milestones
+```
+
+Open the URL printed by Vite, select **AI chat**, and send `hello`. With both servers running, the reply should be `Python received: hello`. For the route map, styles, and build commands, see the [frontend README](frontend/README.md).
+
+## Planned milestones
+
 1. Quarterly assessment. Calculate leverage and signed headroom in Python using Decimal. Serve the result through FastAPI and show the inputs and source clause in React. Missing evidence or an unsupported acquisition election should return Needs review.
 2. Covenant extraction. Use LangChain to extract candidate dates and limits with exact source quotes. Evaluate them against the hand-reviewed schedule, including whether each quote supports its assigned date and limit.
 3. Analyst review. Use LangGraph to pause a case for analyst input, record the decision and resume the assessment.
