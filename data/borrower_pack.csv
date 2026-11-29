@@ -1,0 +1,8 @@
+quarter_end,borrower,debt_usd_m,eligible_cash_usd_m,ttm_adjusted_ebitda_usd_m,acquisition_election,evidence_id
+2024-09-27,Alder Ridge Components,535.00,60.00,100.00,inactive,ARC-2024-09-27
+2025-01-03,Alder Ridge Components,510.00,60.00,100.00,inactive,ARC-2025-01-03
+2025-04-04,Alder Ridge Components,510.00,60.00,100.00,inactive,ARC-2025-04-04
+2025-07-04,Alder Ridge Components,450.00,60.00,100.00,inactive,ARC-2025-07-04
+2025-10-03,Alder Ridge Components,460.01,60.00,100.00,inactive,ARC-2025-10-03
+2026-01-02,Alder Ridge Components,485.00,65.00,,inactive,ARC-2026-01-02
+2026-04-03,Alder Ridge Components,475.00,65.00,100.00,active,ARC-2026-04-03

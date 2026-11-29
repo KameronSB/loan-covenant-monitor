@@ -1,0 +1,74 @@
+[
+  {
+    "quarter_end": "2024-09-27",
+    "borrower": "Alder Ridge Components",
+    "debt_usd_m": "535.00",
+    "eligible_cash_usd_m": "60.00",
+    "ttm_adjusted_ebitda_usd_m": "100.00",
+    "acquisition_election": "inactive",
+    "evidence_id": "ARC-2024-09-27"
+  },
+  {
+    "quarter_end": "2025-01-03",
+    "borrower": "Alder Ridge Components",
+    "debt_usd_m": "510.00",
+    "eligible_cash_usd_m": "60.00",
+    "ttm_adjusted_ebitda_usd_m": "100.00",
+    "acquisition_election": "inactive",
+    "evidence_id": "ARC-2025-01-03"
+  },
+  {
+    "quarter_end": "2025-04-04",
+    "borrower": "Alder Ridge Components",
+    "debt_usd_m": "510.00",
+    "eligible_cash_usd_m": "60.00",
+    "ttm_adjusted_ebitda_usd_m": "100.00",
+    "acquisition_election": "inactive",
+    "evidence_id": "ARC-2025-04-04"
+  },
+  {
+    "quarter_end": "2025-07-04",
+    "borrower": "Alder Ridge Components",
+    "debt_usd_m": "450.00",
+    "eligible_cash_usd_m": "60.00",
+    "ttm_adjusted_ebitda_usd_m": "100.00",
+    "acquisition_election": "inactive",
+    "evidence_id": "ARC-2025-07-04"
+  },
+  {
+    "quarter_end": "2025-10-03",
+    "borrower": "Alder Ridge Components",
+    "debt_usd_m": "460.01",
+    "eligible_cash_usd_m": "60.00",
+    "ttm_adjusted_ebitda_usd_m": "100.00",
+    "acquisition_election": "inactive",
+    "evidence_id": "ARC-2025-10-03"
+  },
+  {
+    "quarter_end": "2026-01-02",
+    "borrower": "Alder Ridge Components",
+    "debt_usd_m": "485.00",
+    "eligible_cash_usd_m": "65.00",
+    "ttm_adjusted_ebitda_usd_m": null,
+    "acquisition_election": "inactive",
+    "evidence_id": "ARC-2026-01-02"
+  },
+  {
+    "quarter_end": "2026-04-03",
+    "borrower": "Alder Ridge Components",
+    "debt_usd_m": "475.00",
+    "eligible_cash_usd_m": "65.00",
+    "ttm_adjusted_ebitda_usd_m": "100.00",
+    "acquisition_election": "active",
+    "evidence_id": "ARC-2026-04-03"
+  },
+  {
+    "quarter_end": "2026-07-03",
+    "borrower": "Alder Ridge Components",
+    "debt_usd_m": "440.00",
+    "eligible_cash_usd_m": "65.00",
+    "ttm_adjusted_ebitda_usd_m": "100.00",
+    "acquisition_election": "inactive",
+    "evidence_id": "ARC-2026-07-03"
+  }
+]

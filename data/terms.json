@@ -1,0 +1,38 @@
+{
+  "source_title": "Fox Factory Holding Corp. · Third Amendment · 31 July 2024",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1424929/000142492924000128/foxf2024-09x2710xqex101.htm",
+  "section": "Amendment §2, replacing §7.01",
+  "metric": "Consolidated Net Leverage Ratio",
+  "limits": {
+    "2024-06-30": {
+      "maximum": "4.00",
+      "locator": "§7.01(i)",
+      "scope": "after_closing_through",
+      "source_phrase": "June 30, 2024"
+    },
+    "2024-09-27": {
+      "maximum": "4.75",
+      "locator": "§7.01(ii)",
+      "scope": "on",
+      "source_phrase": "September 27, 2024"
+    },
+    "2025-01-03": {
+      "maximum": "4.75",
+      "locator": "§7.01(iii)",
+      "scope": "on",
+      "source_phrase": "January 3, 2025"
+    },
+    "2025-04-04": {
+      "maximum": "4.25",
+      "locator": "§7.01(iv)",
+      "scope": "on",
+      "source_phrase": "April 4, 2025"
+    },
+    "2025-07-04": {
+      "maximum": "4.00",
+      "locator": "§7.01(v)",
+      "scope": "from",
+      "source_phrase": "July 4, 2025"
+    }
+  }
+}
