@@ -29,11 +29,12 @@ The October 2025 snapshot is a precision check. Its leverage is 4.0001× against
 
 ## Run with Docker Compose
 
-With Docker running, use these commands from the repository root.
+From the repository root, run `docker compose up` (or `make lcm-up`) to start the app and stream Vite and FastAPI logs together in your terminal. Press **Ctrl+C** to stop both services.
 
 | Action | Command |
 | --- | --- |
 | Start the app in the background and wait for both services to be healthy | `docker compose up -d --wait` |
+| Follow live logs for a background run (Ctrl+C ends the log view) | `docker compose logs -f frontend api` |
 | Check container status, including stopped containers | `docker compose ps --all` |
 | Stop the app and keep its containers for later | `docker compose stop` |
 | Stop and remove the containers and project network, keeping named volumes | `docker compose down` |
