@@ -27,6 +27,19 @@ The limits come from §2 of Fox Factory Holding Corp.’s Third Amendment of 31 
 
 The October 2025 snapshot is a precision check. Its leverage is 4.0001× against a 4.00× maximum. Rounding before comparison would hide the excess.
 
+## Run with Docker Compose
+
+With Docker running, use these commands from the repository root.
+
+| Action | Command |
+| --- | --- |
+| Start the app in the background and wait for both services to be healthy | `docker compose up -d --wait` |
+| Check container status, including stopped containers | `docker compose ps --all` |
+| Stop the app and keep its containers for later | `docker compose stop` |
+| Stop and remove the containers and project network, keeping named volumes | `docker compose down` |
+
+After startup, open the [app](http://127.0.0.1:5173) or the [FastAPI docs](http://127.0.0.1:8000/docs). You can run the same startup command after either stopping or removing the containers. The stack runs the frontend and API only and requires no database credentials.
+
 ## Run locally on Windows
 
 Use PowerShell, Git, uv, and Node.js with npm. The project uses Python 3.12 and has been run with Node.js 24.19 and npm 11.
