@@ -1,13 +1,30 @@
 services:
+  db:
+    image: pgvector/pgvector:pg17-bookworm
+    environment:
+      POSTGRES_DB: covenant_monitor
+      POSTGRES_USER: covenant
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "covenant", "-d", "covenant_monitor"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
   api:
     image: ghcr.io/astral-sh/uv:python3.12-trixie-slim
     working_dir: /app
     command: uv run --locked uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir backend
     environment:
       WATCHFILES_FORCE_POLLING: "true"
+      PGPASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
     volumes:
       - ./backend:/app/backend:ro
       - ./data:/app/data:ro
+      - ./database:/app/database:ro
       - ./pyproject.toml:/app/pyproject.toml:ro
       - ./uv.lock:/app/uv.lock:ro
       - api_venv:/app/.venv
@@ -44,3 +61,4 @@ volumes:
   api_venv:
   frontend_modules:
   npm_cache:
+  postgres_data:
