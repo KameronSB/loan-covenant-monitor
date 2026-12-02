@@ -29,17 +29,37 @@ The October 2025 snapshot is a precision check. Its leverage is 4.0001× against
 
 ## Run with Docker Compose
 
-From the repository root, run `docker compose up` (or `make lcm-up`) to start the app and stream Vite and FastAPI logs together in your terminal. Press **Ctrl+C** to stop both services.
+In the repository root, set `POSTGRES_PASSWORD` in your local `.env` file. Choose a password on first setup and keep the existing value when reusing the database volume. Set `POSTGRES_PORT` if the default host port 5432 is occupied.
+
+Run these commands from the repository root to start PostgreSQL, apply the schema migrations, and launch FastAPI and Vite.
+
+```powershell
+docker compose up -d --wait db
+docker compose run --rm --no-deps api uv run --locked alembic -c database/alembic.ini upgrade head
+docker compose up
+```
+
+With Make installed, `make lcm-up` runs the same sequence. For schema work alone, `make lcm-migrate` runs the first two steps.
 
 | Action | Command |
 | --- | --- |
-| Start the app in the background and wait for both services to be healthy | `docker compose up -d --wait` |
+| Start all three services in the background after applying migrations | `docker compose up -d --wait` |
 | Follow live logs for a background run (Ctrl+C ends the log view) | `docker compose logs -f frontend api` |
 | Check container status, including stopped containers | `docker compose ps --all` |
 | Stop the app and keep its containers for later | `docker compose stop` |
 | Stop and remove the containers and project network, keeping named volumes | `docker compose down` |
 
-After startup, open the [app](http://127.0.0.1:5173) or the [FastAPI docs](http://127.0.0.1:8000/docs). You can run the same startup command after either stopping or removing the containers. The stack runs the frontend and API only and requires no database credentials.
+After startup, open the [app](http://127.0.0.1:5173) or the [FastAPI docs](http://127.0.0.1:8000/docs). PostgreSQL stores its data in the `postgres_data` named volume.
+
+## Add a database migration
+
+From the repository root on the host, generate a revision file. Replace the example message with a description of your change.
+
+```powershell
+uv run --locked alembic -c database/alembic.ini revision -m "add borrower industry"
+```
+
+Edit the generated file in `database/migrations/versions/`, then apply it with the Compose upgrade command above. The [database guide](database/README.md) covers writing both migration directions, checking revision status, and testing a rollback.
 
 ## Run locally on Windows
 
@@ -68,6 +88,6 @@ Open the URL printed by Vite, select **AI chat**, and send `hello`. With both se
 
 ## Planned milestones
 
-1. Quarterly assessment. Calculate leverage and signed headroom in Python using Decimal. Serve the result through FastAPI and show the inputs and source clause in React. Missing evidence or an unsupported acquisition election should return Needs review.
+1. Quarterly assessment. Expose the existing Python leverage and headroom calculations through FastAPI and show the inputs and source clause in React. Missing evidence or an unsupported acquisition election should return Needs review. See the [backend guide](backend/README.md) for the calculation code and test command.
 2. Covenant extraction. Use LangChain to extract candidate dates and limits with exact source quotes. Evaluate them against the hand-reviewed schedule, including whether each quote supports its assigned date and limit.
 3. Analyst review. Use LangGraph to pause a case for analyst input, record the decision and resume the assessment.

@@ -10,6 +10,8 @@ The frontend follows Alder Ridge Components through two covenant tests. The borr
 
 ## Run locally
 
+To run Vite, FastAPI, and PostgreSQL together, follow the [Docker Compose setup](../README.md#run-with-docker-compose). Compose configures Vite to forward requests under `/api` to `http://api:8000`. For API examples and backend tests, see the [backend guide](../backend/README.md).
+
 From the repository root, start FastAPI for chat in one terminal.
 
 ```powershell
