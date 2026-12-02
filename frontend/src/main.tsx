@@ -1,14 +1,28 @@
-﻿import { StrictMode } from 'react'
+﻿import { StrictMode, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Link, NavLink, Route, Routes } from 'react-router'
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import App from './App'
 import AskPage from './AskPage'
 import ChatPage from './ChatPage'
 import './index.css'
 
+function NavigationLog() {
+  const { pathname, key } = useLocation()
+  const lastKey = useRef<string | null>(null)
+
+  useEffect(() => {
+    if (lastKey.current === key) return
+    lastKey.current = key
+    import.meta.hot?.send('lcm:page-view', pathname)
+  }, [key, pathname])
+
+  return null
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
+      {import.meta.env.DEV && <NavigationLog />}
       <header className="masthead">
         <div className="masthead-inner">
           <Link to="/" className="wordmark">Loan Covenant Monitor</Link>

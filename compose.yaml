@@ -17,7 +17,7 @@ services:
   api:
     image: ghcr.io/astral-sh/uv:python3.12-trixie-slim
     working_dir: /app
-    command: uv run --locked uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir backend
+    command: uv run --locked uvicorn backend.main:app --host 0.0.0.0 --port 8000 --no-access-log --reload --reload-dir backend
     environment:
       WATCHFILES_FORCE_POLLING: "true"
       PGPASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
@@ -31,7 +31,7 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:
-      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/openapi.json', timeout=2)"]
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
       interval: 5s
       timeout: 4s
       start_period: 3m
