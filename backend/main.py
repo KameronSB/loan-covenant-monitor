@@ -1,10 +1,14 @@
 import logging
+from datetime import date
 from time import perf_counter
 from typing import Literal
 from uuid import UUID, uuid4
 
-from fastapi import FastAPI, Request
-from pydantic import BaseModel, Field
+from fastapi import FastAPI, HTTPException, Request
+from pydantic import BaseModel, Field, HttpUrl
+
+from backend.assessment import Assessment, assess_quarter
+from backend.data import load_data
 
 app = FastAPI()
 logger = logging.getLogger("uvicorn.error")
@@ -54,3 +58,31 @@ async def chat(request: ChatRequest, http_request: Request):
     http_request.state.message_count = len(request.messages)
     latest_message = request.messages[-1]
     return {"reply": f"Python received: {latest_message.content}"}
+
+
+class SnapshotResponse(BaseModel):
+    assessment: Assessment
+    source_title: str
+    source_url: HttpUrl
+    section: str
+
+
+@app.get("/api/quarters")
+def list_quarters() -> list[date]:
+    data = load_data()
+    return sorted(data.snapshots_by_quarter)
+
+
+@app.get("/api/snapshots")
+def get_snapshot(quarter: date) -> SnapshotResponse:
+    data = load_data()
+
+    if quarter not in data.snapshots_by_quarter:
+        raise HTTPException(status_code=404, detail=f"No snapshot for {quarter}.")
+
+    return SnapshotResponse(
+        assessment=assess_quarter(data, quarter),
+        source_title=data.terms.source_title,
+        source_url=data.terms.source_url,
+        section=data.terms.section,
+    )
