@@ -1,1 +1,5 @@
 Generic single-database configuration.
+
+
+uv run --locked alembic -c database/alembic.ini revision -m "<INSERT TEXT>"
+
