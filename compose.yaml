@@ -1,6 +1,8 @@
 services:
   db:
-    image: pgvector/pgvector:pg17-bookworm
+    build: ./database
+    image: lcm-postgres:17
+    container_name: lcm-postgres
     environment:
       POSTGRES_DB: covenant_monitor
       POSTGRES_USER: covenant
