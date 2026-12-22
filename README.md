@@ -1,5 +1,7 @@
 # Loan Covenant Monitor
 
+**Open the app:** [Frontend (connected to FastAPI)](http://127.0.0.1:5173) · [Backend API docs](http://127.0.0.1:8000/docs). Both URLs require the local services to be running (see [Docker Compose setup](#run-with-docker-compose)).
+
 Alder Ridge Components reports the same leverage ratio in two consecutive quarters. In January it is within its loan covenant. In April it is above the limit. The borrower's finances stayed the same, but the agreement lowered the maximum.
 
 Loan Covenant Monitor is a fintech portfolio project built around that case. The goal is to let a credit analyst select a fiscal quarter, see how much headroom the borrower has, and trace the assessment to the financial inputs and the clause that sets the limit.
