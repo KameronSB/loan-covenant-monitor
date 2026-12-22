@@ -10,6 +10,12 @@ from backend.db import get_db
 router = APIRouter(prefix="/api/cases", tags=["cases"])
 DbSession = Annotated[Session, Depends(get_db)]
 MAX_AGREEMENT_BYTES = 10 * 1024 * 1024
+MAX_NAME_LENGTH = 255
+
+ALLOWED_MEDIA_TYPES = {
+    "application/pdf",
+    "application/octet-stream",
+}
 
 CASE_SELECT = """
     SELECT c.id AS case_id, c.name AS case_name, b.name AS borrower_name
@@ -27,21 +33,68 @@ def create_case(
 ) -> dict[str, int]:
     borrower_name = borrower_name.strip()
     case_name = case_name.strip()
-    filename = (agreement.filename or "").replace("\\", "/").rsplit("/", 1)[-1]
-    media_type = agreement.content_type or "application/octet-stream"
+
+    filename = (
+        (agreement.filename or "")
+        .replace("\\", "/")
+        .rsplit("/", 1)[-1]
+    )
+
+    media_type = (
+        agreement.content_type or "application/octet-stream"
+    ).lower()
 
     if not borrower_name or not case_name:
-        raise HTTPException(422, "Borrower and case names are required.")
-    if filename in {"", ".", ".."}:
-        raise HTTPException(422, "An agreement filename is required.")
-    if any("\x00" in value for value in (borrower_name, case_name, filename, media_type)):
-        raise HTTPException(422, "Upload metadata contains an invalid character.")
+        raise HTTPException(
+            422,
+            "Borrower and case names are required.",
+        )
+
+    if filename.strip() in {"", ".", ".."}:
+        raise HTTPException(
+            422,
+            "An agreement filename is required.",
+        )
+
+    names = (borrower_name, case_name, filename)
+
+    if any(len(value) > MAX_NAME_LENGTH for value in names):
+        raise HTTPException(
+            422,
+            "Names and filenames cannot exceed 255 characters.",
+        )
+
+    if any(not value.isprintable() for value in names):
+        raise HTTPException(
+            422,
+            "Upload metadata contains invalid characters.",
+        )
 
     content = agreement.file.read(MAX_AGREEMENT_BYTES + 1)
+
     if not content:
-        raise HTTPException(422, "The agreement file is empty.")
+        raise HTTPException(
+            422,
+            "The agreement file is empty.",
+        )
+
     if len(content) > MAX_AGREEMENT_BYTES:
-        raise HTTPException(413, "The agreement exceeds 10 MiB.")
+        raise HTTPException(
+            413,
+            "The agreement exceeds 10 MiB.",
+        )
+
+    if (
+        not filename.lower().endswith(".pdf")
+        or media_type not in ALLOWED_MEDIA_TYPES
+        or not content.startswith(b"%PDF-")
+    ):
+        raise HTTPException(
+            415,
+            "Please upload a PDF agreement.",
+        )
+
+    media_type = "application/pdf"
 
     with db.begin():
         borrower_id = db.execute(

@@ -1,11 +1,13 @@
 import os
 import unittest
+from unittest.mock import patch
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
-from sqlalchemy import text
+from sqlalchemy import create_engine, make_url, text
+from sqlalchemy.orm import Session
 
-from backend.db import engine
+from backend.db import engine, get_db
 from backend.main import app
 
 
@@ -13,7 +15,42 @@ from backend.main import app
 class CaseApiTests(unittest.TestCase):
     agreement = b"%PDF-1.7\n\x00agreement bytes\n"
 
+    @classmethod
+    def setUpClass(cls):
+        database_url = os.getenv("TEST_DATABASE_URL")
+        if not database_url:
+            raise RuntimeError("Set TEST_DATABASE_URL before running integration tests.")
+        url = make_url(database_url)
+        if (
+            url.get_backend_name() != "postgresql"
+            or url.database != "covenant_monitor_test"
+        ):
+            raise RuntimeError("Integration tests require covenant_monitor_test.")
+        if url.database == engine.url.database:
+            raise RuntimeError("Tests cannot use the application database.")
+
+        cls.test_engine = create_engine(url, hide_parameters=True)
+        cls.addClassCleanup(cls.test_engine.dispose)
+
     def setUp(self):
+        self.connection = self.enterContext(self.test_engine.connect())
+        transaction = self.connection.begin()
+        self.addCleanup(transaction.rollback)
+        self.assertEqual(
+            self.connection.scalar(text("SELECT current_database()")),
+            "covenant_monitor_test",
+        )
+
+        def override_get_db():
+            # Endpoint commits release savepoints within the test's transaction.
+            with Session(
+                self.connection, join_transaction_mode="create_savepoint"
+            ) as session:
+                yield session
+
+        self.enterContext(
+            patch.dict(app.dependency_overrides, {get_db: override_get_db})
+        )
         self.client = self.enterContext(TestClient(app, raise_server_exceptions=False))
         self.borrower = f"Test borrower {uuid4()}"
 
@@ -58,12 +95,10 @@ class CaseApiTests(unittest.TestCase):
         )
 
     def test_failed_document_insert_rolls_back_case_and_borrower(self):
-        with engine.begin() as connection:
-            connection.execute(text("""
-                ALTER TABLE case_documents ADD CONSTRAINT test_reject_upload
-                CHECK (original_filename <> 'reject-upload.pdf') NOT VALID
-            """))
-        self.addCleanup(self.drop_rejection_constraint)
+        self.connection.execute(text("""
+            ALTER TABLE case_documents ADD CONSTRAINT test_reject_upload
+            CHECK (original_filename <> 'reject-upload.pdf') NOT VALID
+        """))
 
         failed = self.upload("Rejected facility", filename="reject-upload.pdf")
         self.assertEqual(failed.status_code, 500)
@@ -72,18 +107,11 @@ class CaseApiTests(unittest.TestCase):
         self.assertEqual(listing.status_code, 200)
         self.assertFalse(any(row["borrower_name"] == self.borrower for row in listing.json()))
 
-        with engine.connect() as connection:
-            borrower_id = connection.execute(
-                text("SELECT id FROM borrowers WHERE name = :name"),
-                {"name": self.borrower},
-            ).scalar_one_or_none()
+        borrower_id = self.connection.scalar(
+            text("SELECT id FROM borrowers WHERE name = :name"),
+            {"name": self.borrower},
+        )
         self.assertIsNone(borrower_id)
-
-    def drop_rejection_constraint(self):
-        with engine.begin() as connection:
-            connection.execute(text("""
-                ALTER TABLE case_documents DROP CONSTRAINT test_reject_upload
-            """))
 
     def test_document_under_another_case_returns_404(self):
         first = self.upload("Facility A")

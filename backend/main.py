@@ -8,9 +8,13 @@ from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field, HttpUrl
 
 from backend.assessment import Assessment, assess_quarter
+from backend.case import router as case_router
 from backend.data import load_data
 
 app = FastAPI()
+
+app.include_router(case_router)
+
 logger = logging.getLogger("uvicorn.error")
 
 
